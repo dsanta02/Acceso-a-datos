@@ -89,3 +89,11 @@ Propuestas para una fase posterior, según `README.md`:
 - Las operaciones de conexión, consultas, inserciones, modificaciones y eliminaciones deben realizarse utilizando exclusivamente las clases e interfaces de JDBC, como `Connection`, `DriverManager`, `PreparedStatement`, `Statement` y `ResultSet`.
 - No introducir dependencias, frameworks ni herramientas adicionales de persistencia sin autorización expresa.
 - Mantener la implementación sencilla y adecuada al nivel de un proyecto académico de 2.º DAM.
+
+## 9. Instrucciones de Codex
+- Explicaciones de arquitectura: Codex se encargará de explicar la arquitectura del proyecto y cómo se organiza y relaciona cada uno de sus componentes.
+- Nivel de explicación: Todas las explicaciones deberán estar adaptadas al nivel de un alumno de 2.º de DAM, utilizando un lenguaje sencillo y explicando los términos técnicos que puedan resultar desconocidos.
+- No modificar el código: Codex tendrá únicamente una función explicativa. No deberá crear, modificar ni eliminar código del proyecto.
+- Revisión de commits: Codex deberá revisar los commits realizados en el repositorio y explicar qué se ha hecho hasta el momento, qué cambios se han introducido y cuál es el propósito de cada uno.
+- Documentación: Todas las explicaciones de arquitectura y los cambios realizados deberán quedar documentados en el archivo arquitectura.md, que se utilizará como documento central para comprender el funcionamiento y la evolución del proyecto.
+- Resolución de dudas: Si las explicaciones de Codex no se entienden o necesitan una aclaración, se podrá recurrir a ChatGPT para que explique los conceptos de otra manera, paso a paso y con ejemplos sencillos.
