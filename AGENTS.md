@@ -53,3 +53,42 @@ Añade cada intervención al final del documento, conservando todas las anterior
 Si el documento no existe, créalo. Si no puedes actualizar el ODT, informa del motivo y no afirmes que lo has actualizado.
 
 Aplica esta norma también a las próximas tareas.
+
+## 6. Uso de Obsidian como segundo cerebro
+
+La bóveda de Obsidian del usuario se encuentra en:
+
+`C:\Users\dilan\Desktop\Obsidian\Segundo Cerebro`
+
+Su finalidad es almacenar conocimientos, experiencias, errores y soluciones reutilizables de los proyectos de DAM.
+
+### Reglas de consulta
+
+- Antes de realizar una revisión o auditoría, comprueba si puedes acceder a la bóveda.
+    
+- Consulta `AGENTS.md` de la raíz de la bóveda antes de utilizar su documentación.
+    
+- Consulta primero `Acceso a Datos/Acceso a Datos.md` y, desde ahí, el resumen del proyecto en el que estés trabajando (Gasolinera o JDBC RA2).    
+- Lee únicamente las notas relacionadas con la tarea que estés realizando.
+    
+- Utiliza los conocimientos y errores anteriores cuando sean relevantes para el proyecto actual.
+    
+- Contrasta siempre la información de Obsidian con el código y los archivos reales del repositorio.
+    
+- Si existe alguna contradicción, señala la diferencia y da prioridad a los archivos actuales del proyecto para describir su estado real.
+    
+- No des por hecho que una nota está actualizada.
+    
+
+### Escritura en Obsidian
+
+- No crees, modifiques ni elimines notas sin autorización expresa del usuario.
+    
+- Si detectas un conocimiento reutilizable, un error o una solución que merezca documentarse, propón dónde guardarlo.
+    
+- No copies proyectos completos ni dupliques información innecesariamente.
+    
+
+### Si no puedes acceder
+
+Si la bóveda no está disponible, informa al usuario y continúa únicamente con la documentación del repositorio. Nunca inventes que has consultado Obsidian.
