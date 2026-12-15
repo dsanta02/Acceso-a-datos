@@ -34,7 +34,20 @@ Estas reglas se aplican a todo el repositorio. Antes de trabajar en un proyecto,
 - Conserva las funcionalidades existentes y evita cambios innecesarios en Java, SQL, CSV y JSON.
 - No guardes credenciales ni secretos en el repositorio.
 
-## 5. Registro de intervenciones de IA
+## 5. Segundo cerebro (Obsidian)
+
+- Bóveda: **Obsidian "Segundo Cerebro"** (usa la ruta local de este equipo; en este PC: `D:\Users\Alumno Mañana\Desktop\Obsidian\Obsidian\Segundo Cerebro`). Antes de usarla, lee su `AGENTS.md` y respeta sus reglas.
+- Consulta de forma selectiva, no toda la bóveda: `Inicio.md` -> índice de la asignatura -> solo las notas relacionadas con la tarea.
+- Mapeo en este repositorio:
+  - Gasolinera -> `Acceso a Datos/Gasolinera/Resumen.md` y solo la subnota necesaria (`Base de datos.md`, `Modelo Java.md`, `Persistencia.md`, `Errores y soluciones.md` o `Arquitectura.md`).
+  - JDBC RA2 -> `Acceso a Datos/JDBC RA2/Resumen JDBC RA2.md` (`Material profesor - JDBC (solo lectura).md` solo si hace falta y como fuente externa).
+  - Conceptos reutilizables (Java/JDBC/MySQL) -> `Conocimiento común/`.
+- El código y la documentación del repositorio (`CONTEXT.md`, `README.md`, `docs/`, código y SQL) mandan sobre las notas. Si hay contradicción, compruébala en el repo y avisa; no inventes.
+- No mezcles proyectos: reutiliza conceptos, pero no afirmes que una clase, método o funcionalidad existe en un proyecto porque aparezca en otro proyecto o en una nota ajena.
+- Obsidian es memoria de conocimiento, no copia del repo. No dupliques documentación completa del repositorio en notas.
+- **No crees, modifiques, muevas ni elimines notas de Obsidian sin autorización explícita del usuario.** Si detectas algo que merezca guardarse: comprueba si ya existe nota, propón la ruta exacta, explica brevemente el cambio y espera aprobación. Solo con aprobación aplicarás el cambio y, si es nota nueva, la enlazarás desde el índice correspondiente.
+
+## 6. Registro de intervenciones de IA
 
 Cada vez que completes una tarea solicitada por el usuario mediante un prompt, debes registrar tu intervención en `Proyecto_gasolinera_v1/docs/AUDITORIA_IA.odt`.
 Las auditorías en las que OpenCode no modifica archivos se documentan como hallazgos en la respuesta; el registro en el ODT se reserva para las intervenciones en las que el usuario haya autorizado escribir.

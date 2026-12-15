@@ -21,25 +21,7 @@ Actúa como agente desarrollador del proyecto: implementa las tareas solicitadas
 - No inventes requisitos, comportamientos, datos ni resultados. Si falta información, indícalo.
 - Después de modificar archivos, ejecuta las pruebas y comprobaciones pertinentes al cambio. No afirmes que algo se ha probado si no se ejecutó.
 
-## 4. Registro de intervenciones de IA
 
-Cada vez que completes una tarea solicitada por el usuario mediante un prompt, registra tu intervención en `docs/AUDITORIA_IA.odt`.
-
-El registro debe ser breve, claro y redactado en lenguaje natural. Debe incluir:
-
-- Qué se pidió.
-- Qué trabajo realizaste.
-- Qué archivos creaste o modificaste, si procede.
-- Qué comprobaciones o pruebas realizaste y su resultado.
-
-No copies el prompt literalmente ni incluyas conversaciones completas. No inventes resultados ni atribuyas a Copilot trabajos realizados por OpenCode.
-
-Añade cada intervención al final del documento, conservando todas las anteriores. Nunca sobrescribas ni elimines registros previos.
-
-Si el documento no existe, créalo. Si no puedes actualizar el ODT, informa del motivo y no afirmes que lo has actualizado.
-
-Aplica esta norma también a las próximas tareas.
-
-## 5. Verificación y entrega
+## 4. Verificación y entrega
 
 Antes de terminar una tarea, informa de los archivos modificados y del resultado de las pruebas o comprobaciones. Menciona las comprobaciones no ejecutadas o bloqueadas cuando corresponda.

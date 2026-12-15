@@ -81,7 +81,14 @@ Propuestas para una fase posterior, según `README.md`:
 - Enunciado: `src/Caso_practico_Gasolinera_MySQL_Fase_1.md`.
 - `README.md`, `docs/MODELO_RELACIONAL.md`, `docs/JUSTIFICACION_MODELO_JAVA.md`, `docs/REGLAS_NEGOCIO.md` y scripts de `sql/`.
 
-## 8. ## Restricciones de acceso a bases de datos
+## 8. Contexto externo (Obsidian)
+
+- Bóveda local "Segundo Cerebro" (en este PC: `D:\Users\Alumno Mañana\Desktop\Obsidian\Obsidian\Segundo Cerebro`).
+- Nota de entrada del proyecto: `Acceso a Datos/Gasolinera/Resumen.md`; consultar solo la subnota relevante (`Base de datos.md`, `Modelo Java.md`, `Persistencia.md`, `Errores y soluciones.md` o `Arquitectura.md`).
+- Conceptos reutilizables: `Conocimiento común/` (Java/JDBC/MySQL).
+- Las notas son contexto complementario. Si contradicen el código o la documentación del repo, manda el repo.
+
+## 9. Restricciones de acceso a bases de datos
 
 - El único mecanismo permitido para conectar e interactuar con bases de datos es **JDBC (Java Database Connectivity)**.
 - Solo se permite utilizar los drivers JDBC oficiales correspondientes al sistema gestor de bases de datos utilizado.
