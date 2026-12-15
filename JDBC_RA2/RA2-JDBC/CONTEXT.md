@@ -45,7 +45,8 @@ Las pruebas se ejecutan con las tareas estándar de Gradle (`test`).
 
 ## 5. Contexto externo (Obsidian)
 
-- Bóveda local "Segundo Cerebro" (en este PC: `D:\Users\Alumno Mañana\Desktop\Obsidian\Obsidian\Segundo Cerebro`).
-- Nota de entrada del proyecto: `Acceso a Datos/JDBC RA2/Resumen JDBC RA2.md`. Consultar `Material profesor - JDBC (solo lectura).md` solo si hace falta y tratándolo como fuente externa.
+- Bóveda: **"Segundo Cerebro"** (misma bóveda en casa y en clase; ruta dependiente del equipo).
+- **Primera opción:** variable de entorno `OBSIDIAN_SEGUNDO_CEREBRO`. **Alternativa portable:** buscar una carpeta `Segundo Cerebro` que contenga `Inicio.md` y `AGENTS.md`. Si no se localiza, preguntar al usuario.
+- Nota de entrada del proyecto: `Acceso a Datos/JDBC RA2/Resumen JDBC RA2.md` (contiene también la sección de material del profesor; consultar solo lo necesario y tratar lo externo como fuente externa).
 - Conceptos reutilizables: `Conocimiento común/` (JDBC/MySQL/Java).
 - Las notas son contexto complementario. Si contradicen el código o la documentación del repo, manda el repo. No mezclar con la implementación de Gasolinera.

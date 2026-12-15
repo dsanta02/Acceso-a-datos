@@ -36,16 +36,36 @@ Estas reglas se aplican a todo el repositorio. Antes de trabajar en un proyecto,
 
 ## 5. Segundo cerebro (Obsidian)
 
-- Bóveda: **Obsidian "Segundo Cerebro"** (usa la ruta local de este equipo; en este PC: `D:\Users\Alumno Mañana\Desktop\Obsidian\Obsidian\Segundo Cerebro`). Antes de usarla, lee su `AGENTS.md` y respeta sus reglas.
-- Consulta de forma selectiva, no toda la bóveda: `Inicio.md` -> índice de la asignatura -> solo las notas relacionadas con la tarea.
+La bóveda de Obsidian **"Segundo Cerebro"** es el segundo cerebro académico y contexto de trabajo del usuario: sirve para recuperar conocimientos, entender la evolución y los objetivos de los proyectos, y reutilizar errores/soluciones.
+
+### Localización de la bóveda (misma bóveda en casa y en clase)
+
+- **Primera opción:** variable de entorno `OBSIDIAN_SEGUNDO_CEREBRO` (ruta absoluta a la carpeta raíz de la bóveda `Segundo Cerebro`).
+- **Alternativa portable:** si la variable no existe, busca en el equipo una carpeta llamada `Segundo Cerebro` que contenga `Inicio.md` y `AGENTS.md` (por ejemplo, dentro del escritorio o de una carpeta Obsidian del usuario).
+- Si no la localizas, pregunta al usuario la ruta. **Nunca inventes que la has consultado.**
+
+### Consulta (selectiva)
+
+- Antes de usarla, comprueba que puedes acceder a la bóveda y lee su `AGENTS.md`; respeta sus reglas.
+- No leas toda la bóveda: `Inicio.md` -> `Acceso a Datos/Acceso a Datos.md` -> solo la nota del proyecto en el que estés trabajando.
 - Mapeo en este repositorio:
   - Gasolinera -> `Acceso a Datos/Gasolinera/Resumen.md` y solo la subnota necesaria (`Base de datos.md`, `Modelo Java.md`, `Persistencia.md`, `Errores y soluciones.md` o `Arquitectura.md`).
-  - JDBC RA2 -> `Acceso a Datos/JDBC RA2/Resumen JDBC RA2.md` (`Material profesor - JDBC (solo lectura).md` solo si hace falta y como fuente externa).
-  - Conceptos reutilizables (Java/JDBC/MySQL) -> `Conocimiento común/`.
-- El código y la documentación del repositorio (`CONTEXT.md`, `README.md`, `docs/`, código y SQL) mandan sobre las notas. Si hay contradicción, compruébala en el repo y avisa; no inventes.
+  - JDBC RA2 -> `Acceso a Datos/JDBC RA2/Resumen JDBC RA2.md` (consulta `Acceso a Datos/JDBC RA2/Material profesor - JDBC (solo lectura).md` solo si hace falta y trátalo como fuente externa).
+  - Conceptos reutilizables (Java/JDBC/MySQL) -> `Conocimiento común/` (usar su índice `Conocimiento común/Conocimiento común.md` cuando ayude).
+- Utiliza los conocimientos y errores anteriores cuando sean relevantes, pero contrástalos siempre con el código y la documentación reales del repositorio.
+
+### Límites y prioridad
+
+- El código y la documentación del repositorio (`CONTEXT.md`, `README.md`, `docs/`, código y SQL) **mandan** sobre las notas. Si hay contradicción, compruébala en el repo, avisa y da prioridad al estado real del proyecto.
+- No des por hecho que una nota está actualizada.
 - No mezcles proyectos: reutiliza conceptos, pero no afirmes que una clase, método o funcionalidad existe en un proyecto porque aparezca en otro proyecto o en una nota ajena.
 - Obsidian es memoria de conocimiento, no copia del repo. No dupliques documentación completa del repositorio en notas.
-- **No crees, modifiques, muevas ni elimines notas de Obsidian sin autorización explícita del usuario.** Si detectas algo que merezca guardarse: comprueba si ya existe nota, propón la ruta exacta, explica brevemente el cambio y espera aprobación. Solo con aprobación aplicarás el cambio y, si es nota nueva, la enlazarás desde el índice correspondiente.
+
+### Escritura en Obsidian
+
+- **No crees, modifiques, muevas ni elimines notas de Obsidian sin autorización explícita del usuario.**
+- Si detectas algo que merezca guardarse: comprueba si ya existe nota, propón la ruta exacta, explica brevemente el cambio y espera aprobación. Solo con aprobación aplicarás el cambio y, si es nota nueva, la enlazarás desde el índice correspondiente.
+- No copies proyectos completos ni dupliques información innecesariamente.
 
 ## 6. Registro de intervenciones de IA
 
@@ -66,42 +86,3 @@ Añade cada intervención al final del documento, conservando todas las anterior
 Si el documento no existe, créalo. Si no puedes actualizar el ODT, informa del motivo y no afirmes que lo has actualizado.
 
 Aplica esta norma también a las próximas tareas.
-
-## 6. Uso de Obsidian como segundo cerebro
-
-La bóveda de Obsidian del usuario se encuentra en:
-
-`C:\Users\dilan\Desktop\Obsidian\Segundo Cerebro`
-
-Su finalidad es almacenar conocimientos, experiencias, errores y soluciones reutilizables de los proyectos de DAM.
-
-### Reglas de consulta
-
-- Antes de realizar una revisión o auditoría, comprueba si puedes acceder a la bóveda.
-    
-- Consulta `AGENTS.md` de la raíz de la bóveda antes de utilizar su documentación.
-    
-- Consulta primero `Acceso a Datos/Acceso a Datos.md` y, desde ahí, el resumen del proyecto en el que estés trabajando (Gasolinera o JDBC RA2).    
-- Lee únicamente las notas relacionadas con la tarea que estés realizando.
-    
-- Utiliza los conocimientos y errores anteriores cuando sean relevantes para el proyecto actual.
-    
-- Contrasta siempre la información de Obsidian con el código y los archivos reales del repositorio.
-    
-- Si existe alguna contradicción, señala la diferencia y da prioridad a los archivos actuales del proyecto para describir su estado real.
-    
-- No des por hecho que una nota está actualizada.
-    
-
-### Escritura en Obsidian
-
-- No crees, modifiques ni elimines notas sin autorización expresa del usuario.
-    
-- Si detectas un conocimiento reutilizable, un error o una solución que merezca documentarse, propón dónde guardarlo.
-    
-- No copies proyectos completos ni dupliques información innecesariamente.
-    
-
-### Si no puedes acceder
-
-Si la bóveda no está disponible, informa al usuario y continúa únicamente con la documentación del repositorio. Nunca inventes que has consultado Obsidian.

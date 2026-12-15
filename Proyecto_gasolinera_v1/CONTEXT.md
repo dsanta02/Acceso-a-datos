@@ -83,10 +83,11 @@ Propuestas para una fase posterior, según `README.md`:
 
 ## 8. Contexto externo (Obsidian)
 
-- Bóveda local "Segundo Cerebro" (en este PC: `D:\Users\Alumno Mañana\Desktop\Obsidian\Obsidian\Segundo Cerebro`).
+- Bóveda: **"Segundo Cerebro"** (misma bóveda en casa y en clase; ruta dependiente del equipo).
+- **Primera opción:** variable de entorno `OBSIDIAN_SEGUNDO_CEREBRO`. **Alternativa portable:** buscar una carpeta `Segundo Cerebro` que contenga `Inicio.md` y `AGENTS.md`. Si no se localiza, preguntar al usuario.
 - Nota de entrada del proyecto: `Acceso a Datos/Gasolinera/Resumen.md`; consultar solo la subnota relevante (`Base de datos.md`, `Modelo Java.md`, `Persistencia.md`, `Errores y soluciones.md` o `Arquitectura.md`).
-- Conceptos reutilizables: `Conocimiento común/` (Java/JDBC/MySQL).
-- Las notas son contexto complementario. Si contradicen el código o la documentación del repo, manda el repo.
+- Conceptos reutilizables: `Conocimiento común/`.
+- Las notas son contexto complementario. Si contradicen el código o la documentación del repo, manda el repo. No mezclar con la implementación de JDBC RA2.
 
 ## 9. Restricciones de acceso a bases de datos
 
@@ -97,7 +98,7 @@ Propuestas para una fase posterior, según `README.md`:
 - No introducir dependencias, frameworks ni herramientas adicionales de persistencia sin autorización expresa.
 - Mantener la implementación sencilla y adecuada al nivel de un proyecto académico de 2.º DAM.
 
-## 9. Instrucciones de Codex
+## 10. Instrucciones de Codex
 - Explicaciones de arquitectura: Codex se encargará de explicar la arquitectura del proyecto y cómo se organiza y relaciona cada uno de sus componentes.
 - Nivel de explicación: Todas las explicaciones deberán estar adaptadas al nivel de un alumno de 2.º de DAM, utilizando un lenguaje sencillo y explicando los términos técnicos que puedan resultar desconocidos.
 - No modificar el código: Codex tendrá únicamente una función explicativa. No deberá crear, modificar ni eliminar código del proyecto.

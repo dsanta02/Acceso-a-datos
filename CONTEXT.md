@@ -9,10 +9,12 @@ Este archivo solo localiza información. Las reglas de comportamiento están en 
 
 ## Segundo cerebro (Obsidian)
 
-- Bóveda local: `D:\Users\Alumno Mañana\Desktop\Obsidian\Obsidian\Segundo Cerebro` (la ruta puede cambiar según el equipo; usar la bóveda "Segundo Cerebro" disponible).
-- Punto de entrada: `Inicio.md` -> `Acceso a Datos/Acceso a Datos.md` -> nota del proyecto (`Gasolinera/Resumen.md` o `JDBC RA2/Resumen JDBC RA2.md`).
+- Bóveda: **"Segundo Cerebro"** (la misma en casa y en clase; la ruta depende del equipo).
+- **Primera opción:** variable de entorno `OBSIDIAN_SEGUNDO_CEREBRO` (ruta absoluta a la raíz de la bóveda).
+- **Alternativa portable:** si no existe, buscar en el equipo una carpeta `Segundo Cerebro` que contenga `Inicio.md` y `AGENTS.md`. Si no se localiza, preguntar al usuario.
+- Punto de entrada: `Inicio.md` -> `Acceso a Datos/Acceso a Datos.md` -> nota del proyecto (`Acceso a Datos/Gasolinera/Resumen.md` o `Acceso a Datos/JDBC RA2/Resumen JDBC RA2.md`).
 - Conocimiento reutilizable: `Conocimiento común/`.
-- Las notas sirven como contexto complementario; la fuente de verdad del estado real es el código y la documentación de este repositorio.
+- Las notas sirven como contexto complementario para recuperar conocimientos y entender la evolución/objetivos de los proyectos; la fuente de verdad del estado real es el código y la documentación de este repositorio.
 
 ## Regla de uso
 
