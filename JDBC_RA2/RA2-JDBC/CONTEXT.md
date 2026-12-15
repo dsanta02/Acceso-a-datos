@@ -42,3 +42,10 @@ Las pruebas se ejecutan con las tareas estándar de Gradle (`test`).
 - No hay en este contexto evidencia de que se hayan ejecutado las tareas, las pruebas ni los scripts SQL: cualquier resultado debe comprobarse antes de afirmarlo.
 - No se ha localizado un enunciado propio de esta práctica dentro de la carpeta; el resumen anterior procede solo de `README.md`, `build.gradle.kts`, `settings.gradle.kts`, `compose.yaml`, `tools/` y la estructura de `src/` y `sql/`.
 - Si necesitas requisitos concretos de los bloques 01, 02 o 03, pregúntalos en lugar de deducirlos.
+
+## 5. Contexto externo (Obsidian)
+
+- Bóveda local "Segundo Cerebro" (en este PC: `D:\Users\Alumno Mañana\Desktop\Obsidian\Obsidian\Segundo Cerebro`).
+- Nota de entrada del proyecto: `Acceso a Datos/JDBC RA2/Resumen JDBC RA2.md`. Consultar `Material profesor - JDBC (solo lectura).md` solo si hace falta y tratándolo como fuente externa.
+- Conceptos reutilizables: `Conocimiento común/` (JDBC/MySQL/Java).
+- Las notas son contexto complementario. Si contradicen el código o la documentación del repo, manda el repo. No mezclar con la implementación de Gasolinera.

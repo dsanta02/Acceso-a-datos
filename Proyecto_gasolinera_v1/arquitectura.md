@@ -1,4 +1,4 @@
-﻿# Arquitectura y evolución del proyecto
+# Arquitectura y evolución del proyecto
 
 ## Propósito y alcance
 
