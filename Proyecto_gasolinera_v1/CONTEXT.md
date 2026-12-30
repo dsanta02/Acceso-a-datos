@@ -1,16 +1,17 @@
-# Contexto del proyecto — Gasolinera, Fase 1
+# Contexto del proyecto — Gasolinera (Fase 1 en diseño; Fase 2 en curso)
 
 Información factual del caso. Las reglas de trabajo están en el `AGENTS.md` de la raíz del repositorio.
 
 ## 1. Enunciado y fase
 
 - Proyecto académico de **Acceso a Datos, 2.º de DAM**.
-- Trabajo: **Ampliación de la aplicación de gasolinera con MySQL — Fase 1: diseño de datos y preparación del modelo Java**.
-- Enunciado disponible en `src/Caso_practico_Gasolinera_MySQL_Fase_1.md`.
+- Trabajo: **Ampliación de la aplicación de gasolinera con MySQL**.
+- **Fase 1:** diseño de datos y preparación del modelo Java. Su enunciado ya no está en `src/`: se conserva en la bóveda Obsidian, en `Acceso a Datos/Gasolinera/Enunciados/Caso_practico_Gasolinera_MySQL_Fase_1.md`.
+- **Fase 2 (en curso):** implementación con JDBC del catálogo de historias, mejoras de las devoluciones, memoria y comprobaciones. Su enunciado está en la bóveda, en `Acceso a Datos/Gasolinera/Enunciados/Caso_Practico_Gasolinera_MySQL_Fase2.md`.
+- Análisis previo de Fase 2 ya registrado: `docs/HISTORIAS_USUARIO.md` (70 historias `HU-01` a `HU-70`, inventario Java/MySQL, menú propuesto `M1`–`M11` y cobertura de las 10 reglas pendientes). **Todas las historias están pendientes de implementar.**
 - La aplicación anterior trabaja con las clases `Gasolinera` y `Pagos` y conserva información en **CSV y JSON**. La empresa quiere añadir una persistencia MySQL mediante JDBC sin perder esas alternativas ni sus funcionalidades.
 - Se mantiene la separación entre modelo, lógica de aplicación y almacenamiento. Cualquier adaptación debe justificarse y comprobarse contra CSV y JSON.
-- Esta fase comprende: diseño relacional, base de datos y datos de ejemplo, clases Java del dominio y registro automático de cambios de precio **en MySQL mediante trigger**. Las consultas y operaciones de persistencia desde Java se dejan para la fase siguiente.
-- El enunciado no proporciona catálogo de tablas ni jerarquía de clases resuelta, y **no pide diagrama entidad-relación**: las decisiones hay que deducirlas del relato.
+- El enunciado de Fase 1 no proporcionaba catálogo de tablas ni jerarquía de clases resuelta, y **no pedía diagrama entidad-relación**: las decisiones se dedujeron del relato.
 
 ## 2. Estado observado en el repositorio
 
@@ -20,8 +21,9 @@ Según `README.md`, `docs/` y los archivos presentes. No implica que los scripts
 - Modelo de dominio ampliado organizado por áreas: `station`, `staff`, `customer`, `loyalty`, `catalog`, `sales`, `refueling`, `campaign`, `incident`, `pricing` y `shared`.
 - `gasolinera.demo.DominioDemo` muestra en memoria productos envasados y a granel, cálculo de importes, rechazo de cantidades no válidas, venta con dos pagos y dos devoluciones parciales. No necesita MySQL.
 - Esquema de **21 tablas** con scripts en `sql/`: `01_esquema.sql`, `02_triggers.sql`, `03_datos.sql` y `04_comprobaciones.sql`.
-- Documentación: `docs/MODELO_RELACIONAL.md` (diccionario y reglas SQL), `docs/JUSTIFICACION_MODELO_JAVA.md` (decisiones del dominio), `docs/REGLAS_NEGOCIO.md` (garantías y pendientes) y `docs/AUDITORIA_IA.odt`.
+- Documentación: `docs/MODELO_RELACIONAL.md` (diccionario y reglas SQL), `docs/JUSTIFICACION_MODELO_JAVA.md` (decisiones del dominio), `docs/REGLAS_NEGOCIO.md` (garantías y pendientes), `docs/HISTORIAS_USUARIO.md` (catálogo de Fase 2) y `docs/AUDITORIA_IA.odt`.
 - Conexión JDBC preparada únicamente en `persistence/mysql`: `ConexionMySQL` y `PruebaConexionMySQL`. Configuración por variables de entorno `GASOLINERA_DB_URL`, `GASOLINERA_DB_USER` y `GASOLINERA_DB_PASSWORD`. **No hay repositorios ni operaciones CRUD MySQL.**
+- Skills `grill-with-docs`, `grilling` y `domain-modeling` presentes en `.opencode/skills/` y `.github/skills/`, sin seguimiento en Git todavía. Instaladas después de redactar el catálogo; la nota de `docs/HISTORIAS_USUARIO.md` §0 que dice lo contrario queda pendiente de corregir.
 
 ### Mapa de carpetas
 
@@ -36,7 +38,8 @@ Según `README.md`, `docs/` y los archivos presentes. No implica que los scripts
 | `src/main/java/gasolinera/migration` | Migración de CSV a JSON. |
 | `src/main/java/gasolinera/demo` | Demostración del modelo nuevo sin base de datos. |
 | `sql/` | Esquema, triggers, datos de ejemplo y comprobaciones. |
-| `docs/` | Modelo relacional, reglas de negocio, justificación Java y auditoría de IA. |
+| `docs/` | Modelo relacional, reglas de negocio, justificación Java, catálogo de historias de Fase 2 y auditoría de IA. |
+| `.github/copilot-instructions.md` | Instrucciones específicas para GitHub Copilot, alineadas con `AGENTS.md` §2. |
 
 ## 3. Decisiones de diseño ya tomadas
 
@@ -48,9 +51,9 @@ Según `README.md`, `docs/` y los archivos presentes. No implica que los scripts
 - **Compatibilidad:** `Pagos` se conserva sin reinterpretar registros antiguos; los cobros de tienda se modelan por separado (`PagoVenta`). El trigger de precios no sustituye al historial de funciones ni al de ventas/devoluciones.
 - El esquema usa InnoDB; algunos `CHECK` se trasladaron a triggers por incompatibilidad declarada con MySQL 8.0.46 (véase `README.md`).
 
-## 4. Reglas pendientes para la siguiente fase
+## 4. Reglas pendientes para Fase 2
 
-No deben presentarse como rechazos automáticos actuales. Según `README.md` y `docs/REGLAS_NEGOCIO.md`:
+No deben presentarse como rechazos automáticos actuales. Según `README.md`, `docs/REGLAS_NEGOCIO.md` y `docs/HISTORIAS_USUARIO.md` §3:
 
 - Alta conjunta de estación con su configuración y al menos un surtidor; impedir borrar el último surtidor.
 - Detección de ciclos indirectos de supervisión.
@@ -70,22 +73,26 @@ No deben presentarse como rechazos automáticos actuales. Según `README.md` y `
 
 ## 6. Operaciones JDBC previstas (no implementadas)
 
-Propuestas para una fase posterior, según `README.md`:
+Recogidas en `docs/HISTORIAS_USUARIO.md` (`HU-01` a `HU-70`), según `README.md` y el enunciado de Fase 2:
 
-1. **Alta transaccional de estación:** estación, configuración de facturación y al menos un surtidor, todo confirmado o nada.
-2. **Confirmación y cobro de venta:** líneas, precios aplicados, cálculo del total y pagos que han de sumar exactamente ese total.
-3. **Devolución parcial:** sobre línea de venta pagada, con control de cantidades e importes acumulados y protección frente a concurrencia.
+1. **Alta transaccional de estación:** estación, configuración de facturación y al menos un surtidor, todo confirmado o nada (`HU-01`, `HU-70`).
+2. **Confirmación y cobro de venta:** líneas, precios aplicados, cálculo del total y pagos que han de sumar exactamente ese total (`HU-44` a `HU-52`).
+3. **Devolución parcial:** sobre línea de venta pagada, con control de cantidades e importes acumulados y protección frente a concurrencia (`HU-53` a `HU-59`).
+4. **Utilidades JDBC exigidas en Fase 2:** utilidad Java de DDL y vuelta al estado inicial, procedimiento con `CallableStatement`, verificación de triggers con `ROLLBACK` y demostración de `commit`/`rollback` (`HU-67` a `HU-70`).
+
+También quedan pendientes la tabla de seguimiento de mejoras de Fase 1, la memoria con 5 casos de uso y las explicaciones técnicas de Fase 2 §3.
 
 ## 7. Fuentes
 
-- Enunciado: `src/Caso_practico_Gasolinera_MySQL_Fase_1.md`.
-- `README.md`, `docs/MODELO_RELACIONAL.md`, `docs/JUSTIFICACION_MODELO_JAVA.md`, `docs/REGLAS_NEGOCIO.md` y scripts de `sql/`.
+- Enunciados en la bóveda Obsidian: `Acceso a Datos/Gasolinera/Enunciados/Caso_practico_Gasolinera_MySQL_Fase_1.md` y `Acceso a Datos/Gasolinera/Enunciados/Caso_Practico_Gasolinera_MySQL_Fase2.md`.
+- `AGENTS.md` (raíz), `README.md`, `docs/MODELO_RELACIONAL.md`, `docs/JUSTIFICACION_MODELO_JAVA.md`, `docs/REGLAS_NEGOCIO.md`, `docs/HISTORIAS_USUARIO.md` y scripts de `sql/`.
 
 ## 8. Contexto externo (Obsidian)
 
 - Bóveda: **"Segundo Cerebro"** (misma bóveda en casa y en clase; ruta dependiente del equipo).
 - **Primera opción:** variable de entorno `OBSIDIAN_SEGUNDO_CEREBRO`. **Alternativa portable:** buscar una carpeta `Segundo Cerebro` que contenga `Inicio.md` y `AGENTS.md`. Si no se localiza, preguntar al usuario.
 - Nota de entrada del proyecto: `Acceso a Datos/Gasolinera/Resumen.md`; consultar solo la subnota relevante (`Base de datos.md`, `Modelo Java.md`, `Persistencia.md`, `Errores y soluciones.md` o `Arquitectura.md`).
+- Enunciados de Fase 1 y Fase 2: `Acceso a Datos/Gasolinera/Enunciados/`.
 - Conceptos reutilizables: `Conocimiento común/`.
 - Las notas son contexto complementario. Si contradicen el código o la documentación del repo, manda el repo. No mezclar con la implementación de JDBC RA2.
 

@@ -78,6 +78,26 @@ Los errores se detectaron al ejecutar el usuario el esquema en MySQL 8.0.46. No 
 - En `sql/04_comprobaciones.sql` se actualizaron los comentarios y se añadió una consulta específica para contrastar la venta 3 (estado `CONFIRMADA`, total `10.00`, cobrado `4.00`) y la venta 1 (dos pagos que suman `23.00`).
 - Una verificación estática de los datos y la consulta confirmó esos valores. No se ejecutó la consulta contra MySQL en esa comprobación porque el cliente MySQL no estaba disponible.
 
+## 2026-12-29 — Roles de agentes y catálogo de historias de Fase 2
+
+Commit `aee2e43` («Documentar 70 historias de usuario de Fase 2 y registrar la intervencion»):
+
+- Se creó `docs/HISTORIAS_USUARIO.md` con 70 historias (`HU-01` a `HU-70`), inventario de responsabilidades Java/MySQL, menú propuesto `M1`–`M11` + `0` y matriz de cobertura de las 10 reglas pendientes de `CONTEXT.md` §4. Todas las historias están marcadas como pendientes de implementar.
+- Se añadió al final de `docs/AUDITORIA_IA.odt` una entrada breve sobre esta intervención, conservando las anteriores.
+
+En el árbol de trabajo, sin commit en esta fecha:
+
+- Se actualizó `AGENTS.md` de la raíz: estilo de 2.º DAM en §1, separación de funciones en §3 (Copilot programador; OpenCode analista/planificador y revisor), nuevo §4 de Codex, renumeración de §5 a §7 y corrección de la referencia interna a §7.
+- Se añadieron en `AGENTS.md` §2 las reglas para ambos agentes: preguntar antes de cada cambio si se registra en `src/Cambios.md`, documentar qué, dónde y cómo se comprobó con el resultado real, y revisar y consultar antes de actualizar cualquier `CONTEXT.md` en cambios importantes.
+
+## 2026-12-29 — Alineación de instrucciones y contexto con Fase 2
+
+- Se actualizó `.github/copilot-instructions.md`: §2 y §3 pasan de Fase 1 a Fase 2 y dejan de prohibir JDBC/CRUD, manteniendo la restricción de usar solo JDBC y no guardar credenciales; se añadió §5 «Registro de cambios y contexto» con las mismas reglas que `AGENTS.md` §2 y precedencia de `AGENTS.md` si difieren.
+- Se actualizó `Proyecto_gasolinera_v1/CONTEXT.md`: refleja la transición a Fase 2, corrige la ruta del enunciado de Fase 1 (ya no está en `src/`, se conserva en la bóveda Obsidian), cita `docs/HISTORIAS_USUARIO.md`, los enunciados de la bóveda y las skills instaladas sin seguimiento en Git, y detalla en §6 las utilidades JDBC previstas.
+- Se actualizó `CONTEXT.md` de la raíz: la tabla de proyectos indica que la gasolinera está en Fase 2 en curso.
+
+Comprobación realizada: lectura de los archivos implicados, revisión de encabezados y referencias internas con `grep`, conteo de 70 historias y 7 campos por ficha, `git diff --check` y lectura del contenido XML de `AUDITORIA_IA.odt` para confirmar la entrada añadida. No se ejecutaron `mvn test`, scripts SQL ni conexiones MySQL en estas dos tareas; por eso no se afirma ninguna comprobación nueva en servidor.
+
 ## Comprobaciones registradas
 
 - En una ejecución de Maven del 2026-11-22 se obtuvo `BUILD SUCCESS`: 9 pruebas, 0 fallos y 0 errores. Esta comprobación cubre las pruebas Java, CSV y JSON; no valida los scripts SQL en un servidor MySQL.
@@ -91,3 +111,12 @@ Los errores se detectaron al ejecutar el usuario el esquema en MySQL 8.0.46. No 
 - Contrastar en la base cargada todos los casos mínimos de datos requeridos por el enunciado, incluidas las cantidades mínimas por tabla principal y las diez líneas de venta.
 - Completar la evidencia de las tres intervenciones de IA exigidas por el enunciado. `docs/AUDITORIA_IA.odt` contiene un registro de intervenciones, pero cualquier detalle de OpenCode que no esté respaldado por su informe o registro original debe seguir marcado como pendiente; no se le atribuyen cambios sin evidencia.
 - Las consultas y operaciones CRUD JDBC y los controles transaccionales pendientes corresponden a una fase posterior y no están implementados en esta Fase 1; solo se ha preparado la conexión básica en `persistence/mysql`.
+
+## Pendiente para la Fase 2
+
+- Implementar las 70 historias de `docs/HISTORIAS_USUARIO.md` y ajustar los nombres previstos de clases y métodos a los que se escriban de verdad.
+- Redactar la tabla de seguimiento de mejoras de Fase 1 (identificador, dónde, comprobación y resultado observado) y los 5 casos de uso de la memoria de Fase 2 §6.
+- Completar las explicaciones técnicas de Fase 2 §3 y actualizar `README.md`, que todavía describe el proyecto como Fase 1 sin CRUD.
+- Corregir la nota de `docs/HISTORIAS_USUARIO.md` §0: `grill-with-docs` ya está instalada en `.opencode/skills/` y `.github/skills/`, aunque esas carpetas siguen sin seguimiento en Git.
+- Registrar en Git las instrucciones y documentación pendientes de commit (`AGENTS.md` y carpetas de skills), si el usuario lo autoriza.
+- Ejecutar los scripts SQL y la prueba de conexión en MySQL, y comprobar en servidor los bloqueos, transacciones y triggers.

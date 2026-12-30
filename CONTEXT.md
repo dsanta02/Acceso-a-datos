@@ -4,7 +4,7 @@ Este archivo solo localiza información. Las reglas de comportamiento están en 
 
 | Proyecto | Contexto | Contenido |
 | --- | --- | --- |
-| `Proyecto_gasolinera_v1` | [`Proyecto_gasolinera_v1/CONTEXT.md`](Proyecto_gasolinera_v1/CONTEXT.md) | Ampliación de la gasolinera con MySQL, Fase 1: diseño relacional, modelo Java y trigger de precios. |
+| `Proyecto_gasolinera_v1` | [`Proyecto_gasolinera_v1/CONTEXT.md`](Proyecto_gasolinera_v1/CONTEXT.md) | Ampliación de la gasolinera con MySQL: Fase 1 (diseño relacional, modelo Java y trigger de precios) y Fase 2 en curso (catálogo de 70 historias, pendiente de implementar JDBC). |
 | `JDBC_RA2/RA2-JDBC` | [`JDBC_RA2/RA2-JDBC/CONTEXT.md`](JDBC_RA2/RA2-JDBC/CONTEXT.md) | Práctica RA2 de JDBC sobre el Jardín Botánico: conexiones SQLite/MySQL y bloques 01-03. |
 
 ## Segundo cerebro (Obsidian)

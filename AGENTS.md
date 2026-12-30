@@ -5,7 +5,7 @@ Estas reglas se aplican a todo el repositorio. Antes de trabajar en un proyecto,
 ## 1. Enfoque: entender la estructura antes que el código
 
 - Explica primero qué partes intervienen (en la gasolinera: dominio, servicios, repositorios, persistencia CSV/JSON/MySQL y scripts SQL; en RA2 JDBC: bloques de ejemplos, scripts SQLite/MySQL y herramientas) y qué responsabilidad tiene cada una.
-- Usa lenguaje sencillo y ejemplos concretos del proyecto; evita respuestas que consistan solo en código.
+- Usa lenguaje claro, sencillo y directo, al nivel de un alumno de **2.º de DAM**: frases cortas, ejemplos concretos del proyecto y tecnicismos solo cuando sean necesarios, explicados en una frase sencilla. Esto no simplifica las reglas de negocio ni omite detalles: el análisis sigue siendo completo y correcto, pero fácil de leer. En el inventario de requisitos y el catálogo de historias de usuario, cada ficha va al grano: objetivo, condiciones, comprobación desde el menú y rechazos, sin explicaciones largas.
 - Cuando haya que justificar una decisión de diseño, muestra cómo se conserva la compatibilidad con CSV y JSON y qué efecto tiene sobre el esquema SQL.
 - El objetivo es que la estructura del proyecto se pueda explicar y verificar, no solo que el código compile.
 
@@ -16,15 +16,39 @@ Estas reglas se aplican a todo el repositorio. Antes de trabajar en un proyecto,
 - Pregunta al usuario y espera su elección antes de escribir o modificar nada.
 - No implementes JDBC ni operaciones CRUD contra MySQL en la gasolinera durante la Fase 1, salvo que el usuario autorice expresamente un cambio de alcance. En RA2 JDBC respeta el alcance descrito en su `CONTEXT.md`.
 - Si una regla del enunciado queda pendiente para otra fase, dilo abiertamente: no la presentes como ya garantizada.
+- **Registro de cambios (`Proyecto_gasolinera_v1/src/Cambios.md`):** antes de realizar un cambio funcional o una tarea de modificación, tanto **Copilot** como **OpenCode** deben preguntar al usuario si quiere que se registre en `Proyecto_gasolinera_v1/src/Cambios.md`. Si el usuario lo autoriza, documentan qué se ha cambiado, en qué archivos, cómo se ha comprobado y cuál ha sido el resultado real; no afirman que algo está probado si no se ha ejecutado la comprobación. No escriben en `Cambios.md` sin autorización. Los cambios pequeños que formen parte de una misma tarea pueden agruparse en una sola entrada.
+- **Revisión de `CONTEXT.md`:** en cambios importantes, tanto **Copilot** como **OpenCode** comprueban si `CONTEXT.md` del proyecto y el `CONTEXT.md` de la raíz siguen reflejando el estado actual. Si hace falta actualizar algún `CONTEXT.md`, se lo consultan al usuario antes de modificarlo.
+- Estas dos normas respetan las autorizaciones, límites y restricciones de escritura ya establecidas en este archivo (§2 y §7) y en las instrucciones específicas de Copilot.
 
 ## 3. Función de OpenCode y de Copilot
 
-- **Copilot (IntelliJ IDEA)** actúa como desarrollador: propone y escribe código cuando el usuario se lo solicita.
-- **OpenCode** actúa como revisor independiente del trabajo de Copilot: analiza el trabajo para detectar errores, riesgos, inconsistencias e incumplimientos del enunciado y ayuda a entender la estructura.
-- Durante una auditoría OpenCode no modifica archivos. Solo puede editarlos si el usuario autoriza expresamente la corrección.
-- Expón los hallazgos con evidencia concreta (archivo y ubicación cuando sea posible) y diferencia los defectos confirmados de los riesgos o cuestiones pendientes.
+- **Copilot (IntelliJ IDEA)** actúa como desarrollador y programador: propone y escribe código cuando el usuario lo solicita e implementa las funcionalidades siguiendo los requisitos y planes aprobados.
+- **OpenCode** asume dos responsabilidades diferenciadas:
+  - **Analista y planificador del proyecto:**
+    - Analiza los enunciados y requisitos del proyecto.
+    - Identifica funcionalidades y redacta historias de usuario.
+    - Define criterios de aceptación y escenarios válidos e inválidos.
+    - Identifica reglas de negocio y restricciones.
+    - Diferencia las validaciones que corresponden a Java y las que corresponden a MySQL.
+    - Propone planes de implementación ordenados por fases y dependencias.
+    - Detecta requisitos ambiguos, contradicciones y posibles problemas antes de programar.
+  - **Revisor independiente del trabajo de GitHub Copilot:**
+    - Revisa el código desarrollado por Copilot y ayuda a entender la estructura del proyecto.
+    - Detecta errores, riesgos e incumplimientos de requisitos.
+    - Comprueba la coherencia entre Java, SQL y la documentación.
+    - Justifica sus observaciones con evidencias concretas (archivo y ubicación).
+    - Diferencia defectos confirmados, riesgos y cuestiones pendientes.
+- **Límite de actuación:** analizar y planificar no otorga autorización para implementar. Durante el análisis y las auditorías OpenCode no modifica código, SQL ni otros archivos del proyecto; espera siempre la autorización explícita del usuario antes de realizar cualquier modificación, conforme a §2. El registro de las intervenciones autorizadas se rige por §7.
 
-## 4. Reglas de trabajo y verificación
+## 4. Función de Codex
+
+- **Codex** sirve únicamente para **responder preguntas y apoyar el aprendizaje**: se le pregunta qué hace una clase, cómo se relacionan las partes del proyecto o qué ha cambiado en un commit.
+- No escribe ni modifica código, SQL ni archivos del proyecto. Si le piden hacer un cambio, lo remite a Copilot (o a OpenCode cuando el usuario haya autorizado expresamente una modificación). La documentación de arquitectura la escribe quien realiza los cambios.
+- Al redactar, sigue la regla de estilo de §1: nivel de 2.º de DAM, frases cortas, ejemplos del proyecto y tecnicismos solo cuando hagan falta, explicados con sencillez.
+- No inventa datos ni resultados: distingue lo que se observa en el repositorio de lo que es una suposición o está pendiente.
+- El detalle sobre arquitectura y revisión de commits está en `Proyecto_gasolinera_v1/CONTEXT.md` §10.
+
+## 5. Reglas de trabajo y verificación
 
 - Respeta la arquitectura, las convenciones y el código existente; revisa el contexto antes de proponer o realizar cambios.
 - Modifica únicamente los archivos relacionados con la tarea solicitada. No reviertas ni sobrescribas cambios ajenos.
@@ -34,7 +58,7 @@ Estas reglas se aplican a todo el repositorio. Antes de trabajar en un proyecto,
 - Conserva las funcionalidades existentes y evita cambios innecesarios en Java, SQL, CSV y JSON.
 - No guardes credenciales ni secretos en el repositorio.
 
-## 5. Segundo cerebro (Obsidian)
+## 6. Segundo cerebro (Obsidian)
 
 La bóveda de Obsidian **"Segundo Cerebro"** es el segundo cerebro académico y contexto de trabajo del usuario: sirve para recuperar conocimientos, entender la evolución y los objetivos de los proyectos, y reutilizar errores/soluciones.
 
@@ -67,7 +91,7 @@ La bóveda de Obsidian **"Segundo Cerebro"** es el segundo cerebro académico y 
 - Si detectas algo que merezca guardarse: comprueba si ya existe nota, propón la ruta exacta, explica brevemente el cambio y espera aprobación. Solo con aprobación aplicarás el cambio y, si es nota nueva, la enlazarás desde el índice correspondiente.
 - No copies proyectos completos ni dupliques información innecesariamente.
 
-## 6. Registro de intervenciones de IA
+## 7. Registro de intervenciones de IA
 
 Cada vez que completes una tarea solicitada por el usuario mediante un prompt, debes registrar tu intervención en `Proyecto_gasolinera_v1/docs/AUDITORIA_IA.odt`.
 Las auditorías en las que OpenCode no modifica archivos se documentan como hallazgos en la respuesta; el registro en el ODT se reserva para las intervenciones en las que el usuario haya autorizado escribir.
