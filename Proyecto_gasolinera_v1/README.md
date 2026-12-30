@@ -34,7 +34,31 @@ En IntelliJ IDEA, abre **Run > Edit Configurations...**, selecciona la configura
 - `GASOLINERA_DB_USER=<usuario local de MySQL>`
 - `GASOLINERA_DB_PASSWORD=<contraseña local de MySQL>`
 
-Guarda la configuración y ejecuta el proyecto desde esa configuración. `ConexionMySQL.obtenerConexion()` lee las variables mediante `System.getenv()` y devuelve un `java.sql.Connection`; si alguna variable falta o está vacía, lanza un mensaje que identifica su nombre sin mostrar valores ni contraseñas. La clase no abre una conexión automáticamente al arrancar la aplicación: debe invocarse expresamente desde código. Para que la conexión se establezca, el servidor debe estar disponible en `localhost:3306` y la base `gasolinera` debe existir.
+Guarda la configuración y ejecuta el proyecto desde esa configuración. `ConexionMySQL.obtenerConexion()` lee las variables mediante `System.getenv()` y devuelve un `java.sql.Connection`; si alguna variable falta o está vacía, lanza un mensaje que identifica su nombre sin mostrar valores ni contraseñas. La aplicación heredada no abre una conexión al iniciar; HU-68 solo se conecta cuando eliges la consulta MySQL y exige que la URL apunte a `gasolinera_verificacion`.
+
+### Utilidad independiente para la base de pruebas (HU-67)
+
+`gasolinera.persistence.mysql.UtilidadBaseDatos` es un `main` separado de la aplicación. En IntelliJ, ejecútalo desde el proyecto con el directorio de trabajo en la raíz de `Proyecto_gasolinera_v1` y los argumentos `preparar` o `restablecer`. Ambos comandos vuelven a crear desde cero **solo** `gasolinera_verificacion`; no conservan datos previos de esa base.
+
+Configura las variables de entorno en esa ejecución. La URL debe apuntar exactamente a la base autorizada:
+
+- `GASOLINERA_DB_URL=jdbc:mysql://localhost:3306/gasolinera_verificacion`
+- `GASOLINERA_DB_USER=<usuario local de MySQL>`
+- `GASOLINERA_DB_PASSWORD=<contraseña local de MySQL>`
+
+La utilidad valida la URL antes de conectar; debe ser exactamente `jdbc:mysql://servidor:puerto/gasolinera_verificacion`, sin parámetros adicionales. Abre primero una conexión al servidor sin seleccionar una base para eliminar y crear el nombre fijo de pruebas, y después comprueba que la conexión activa quedó en `gasolinera_verificacion`. Lee `sql/01_esquema.sql`, `02_triggers.sql`, `03_datos.sql` y `05_procedimiento_resumen_ticket.sql` en UTF-8 y adapta en memoria las instrucciones necesarias. No modifica los scripts originales ni ejecuta `mysql.exe`. Al terminar comprueba las 21 tablas, los 9 triggers, el procedimiento y los 118 registros esperados.
+
+La cuenta local necesita permisos para eliminar/crear `gasolinera_verificacion`, sus tablas, triggers y procedimiento. Si la URL no apunta exactamente a esa base, faltan variables o hay otro problema, la utilidad se detiene y muestra la causa. No reutilices para esta tarea una configuración de conexión que apunte a `gasolinera`.
+
+**Comprobaciones anteriores de HU-67:** IntelliJ compiló el proyecto correctamente y se ejecutaron 15 pruebas JUnit (6 de la utilidad y 9 existentes de dominio y persistencia), todas correctas. La ejecución real de HU-67 contra MySQL quedó pendiente porque no estaban configuradas las variables JDBC; no se usó `gasolinera`.
+
+### Procedimiento almacenado desde el menú (HU-68)
+
+La utilidad de preparación instala `sql/05_procedimiento_resumen_ticket.sql` después de los scripts de Fase 1 y comprueba que exista `sp_resumen_ticket`. El procedimiento es de solo lectura: recibe una referencia de ticket y devuelve su total, lo cobrado, lo devuelto y el importe pendiente de devolución. Las sumas se consultan por separado para no multiplicar pagos ni devoluciones al combinar varias tablas.
+
+Para usarlo, prepara antes `gasolinera_verificacion`, configura las tres variables JDBC apuntando a esa base e inicia `gasolinera.Main`. Tras elegir CSV o JSON, selecciona **6. Consultar resumen de ticket en MySQL (HU-68)** e introduce una referencia. La llamada recorre `AplicacionConsola` → `ServicioVenta` → `LlamadaProcedimiento`; esta última usa `CallableStatement` con `{call sp_resumen_ticket(?)}`, enlaza la referencia y mapea el `ResultSet` a `ResumenTicket`. Un ticket inexistente se informa desde el servicio; un error JDBC muestra su SQLState y mensaje. La opción no altera los archivos CSV/JSON ni los pagos heredados.
+
+**Comprobaciones de HU-68:** `javac` compiló las clases modificadas y se ejecutaron 21 pruebas JUnit con el launcher del proyecto: todas pasaron, incluidas las pruebas del servicio, del menú y del procesamiento del script. Maven no está disponible en `PATH`. La instalación y ejecución reales del procedimiento contra MySQL, la consulta de resultados y la repetición de `preparar`/`restablecer` quedan pendientes porque las variables JDBC no están configuradas en este entorno.
 
 ## Preparación de la base de datos
 

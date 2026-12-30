@@ -3,11 +3,15 @@ package gasolinera.console;
 import gasolinera.model.Clientes;
 import gasolinera.model.Pagos;
 import gasolinera.persistence.ErrorPersistencia;
+import gasolinera.persistence.mysql.LlamadaProcedimiento;
 import gasolinera.repository.ClienteRepository;
 import gasolinera.repository.PagoRepository;
+import gasolinera.domain.sales.ResumenTicket;
 import gasolinera.service.GestionClientes;
 import gasolinera.service.GestionPagos;
+import gasolinera.service.ServicioVenta;
 
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -22,11 +26,18 @@ public class AplicacionConsola {
     private final Scanner sc;
     private final ClienteRepository clientes;
     private final PagoRepository pagos;
+    private final ServicioVenta servicioVenta;
 
     public AplicacionConsola(Scanner sc, ClienteRepository clientes, PagoRepository pagos) {
+        this(sc, clientes, pagos, new ServicioVenta(new LlamadaProcedimiento()));
+    }
+
+    public AplicacionConsola(Scanner sc, ClienteRepository clientes, PagoRepository pagos,
+                             ServicioVenta servicioVenta) {
         this.sc = sc;
         this.clientes = clientes;
         this.pagos = pagos;
+        this.servicioVenta = servicioVenta;
     }
 
     public void ejecutar() {
@@ -52,6 +63,7 @@ public class AplicacionConsola {
                     case 3 -> buscarClientes(gestionClientes);
                     case 4 -> procesarPago(gestionPagos, gestionClientes);
                     case 5 -> consultarPagos(gestionPagos);
+                    case 6 -> consultarResumenTicket(servicioVenta);
                     case 0 -> continuar = false;
                     default -> System.out.println("Opción no válida.");
                 }
@@ -59,6 +71,13 @@ public class AplicacionConsola {
                 System.out.println("No se pudo completar la operación: " + e.getMessage());
             } catch (IllegalArgumentException e) {
                 System.out.println("No se pudo completar la operación: " + e.getMessage());
+            } catch (SQLException e) {
+                String sqlState = e.getSQLState() == null ? "no disponible" : e.getSQLState();
+                System.out.println("No se pudo consultar el procedimiento en MySQL "
+                        + "(SQLState " + sqlState + "): " + e.getMessage());
+                if (e.getCause() != null) {
+                    System.out.println("Causa: " + e.getCause().getMessage());
+                }
             }
         }
 
@@ -72,6 +91,7 @@ public class AplicacionConsola {
         System.out.println("3. Buscar clientes");
         System.out.println("4. Procesar un pago de repostaje");
         System.out.println("5. Consultar pagos");
+        System.out.println("6. Consultar resumen de ticket en MySQL (HU-68)");
         System.out.println("0. Salir");
         System.out.println("Opción:");
     }
@@ -158,6 +178,17 @@ public class AplicacionConsola {
             System.out.println("Combustible: " + pago.getCombustible());
             System.out.println("--------------------------");
         }
+    }
+
+    private void consultarResumenTicket(ServicioVenta servicio) throws SQLException {
+        String referencia = leerObligatorio("Introduce la referencia del ticket:");
+        ResumenTicket resumen = servicio.resumenTicketProcedimiento(referencia);
+        System.out.println("Referencia: " + resumen.referencia());
+        System.out.println("Importe total: " + resumen.importeTotal().toPlainString() + " €");
+        System.out.println("Cobrado: " + resumen.cobrado().toPlainString() + " €");
+        System.out.println("Devuelto: " + resumen.devuelto().toPlainString() + " €");
+        System.out.println("Pendiente de devolver: "
+                + resumen.pendienteDevolver().toPlainString() + " €");
     }
 
     private String leerObligatorio(String mensaje) {

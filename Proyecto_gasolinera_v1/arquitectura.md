@@ -4,7 +4,7 @@
 
 Este documento explica cómo se organiza la aplicación de gasolinera, cómo ha evolucionado según los commits disponibles y qué decisiones de diseño se observan en el código y la documentación. Está escrito para facilitar su comprensión en 2.º de DAM.
 
-El proyecto está en la **Fase 1 de ampliación con MySQL**. La aplicación antigua de consola y sus persistencias CSV/JSON se conservan. En paralelo se prepararon un nuevo modelo de dominio, el diseño SQL y una conexión JDBC de prueba. La conexión Java no implementa todavía consultas, repositorios ni operaciones CRUD.
+La Fase 1 de ampliación con MySQL está cerrada y la Fase 2 está en curso. La aplicación antigua de consola y sus persistencias CSV/JSON se conservan. En HU-67 se añadió una utilidad JDBC para preparar la base de pruebas; en HU-68 se añadió una única consulta MySQL de solo lectura mediante procedimiento almacenado. El CRUD general sigue pendiente.
 
 ## Cómo se organiza
 
@@ -13,18 +13,18 @@ La aplicación separa las responsabilidades para que cada parte tenga un propós
 | Parte | Responsabilidad | Ejemplo del proyecto |
 | --- | --- | --- |
 | `gasolinera.console` y `Main` | Interacción con quien usa la aplicación y arranque del flujo heredado. | `AplicacionConsola` presenta las opciones de consola. |
-| `gasolinera.service` | Reglas y coordinación de las operaciones de clientes y pagos heredados. | `GestionClientes`, `GestionPagos`. |
-| `gasolinera.repository` | Contratos que describen qué operaciones de clientes y pagos necesita el servicio. | `ClienteRepository`, `PagoRepository`. |
+| `gasolinera.service` | Reglas y coordinación de las operaciones de clientes y pagos heredados y la consulta del ticket. | `GestionClientes`, `GestionPagos`, `ServicioVenta`. |
+| `gasolinera.repository` | Contratos de almacenamiento para el flujo heredado y el resultado del procedimiento. | `ClienteRepository`, `PagoRepository`, `ResumenTicketRepository`. |
 | `gasolinera.model` | Modelos heredados que siguen usando las persistencias de archivos. | `Clientes`, `Pagos`. |
 | `gasolinera.persistence.csv` y `.json` | Lectura y escritura de los datos en CSV y JSON. | `Ficheros`, `Jsons`. |
 | `gasolinera.migration` | Migración entre los datos CSV y JSON. | `MigraCSVToJson`. |
 | `gasolinera.domain` | Modelo ampliado de la gasolinera y sus reglas en memoria, separado por áreas. | `station`, `staff`, `catalog`, `sales`, entre otras. |
 | `gasolinera.demo` | Ejemplo ejecutable del dominio ampliado sin base de datos. | `DominioDemo`. |
-| `gasolinera.persistence.mysql` | Apertura y comprobación manual de una conexión JDBC. | `ConexionMySQL`, `PruebaConexionMySQL`. |
-| `sql/` | Definición y carga de la base de datos, además de comprobaciones preparadas. | Esquema de 21 tablas, triggers y datos de ejemplo. |
+| `gasolinera.persistence.mysql` | Conexión JDBC protegida, preparación de la base de pruebas y ejecución del procedimiento. | `ConexionMySQL`, `UtilidadBaseDatos`, `LlamadaProcedimiento`. |
+| `sql/` | Definición y carga de la base, triggers, datos y procedimiento de resumen. | Esquema de 21 tablas, triggers y `sp_resumen_ticket`. |
 | `docs/` | Explicación del diseño, reglas, pendientes y seguimiento. | Modelo relacional, justificación Java y reglas de negocio. |
 
-Un **repositorio** es una pieza que ofrece operaciones de almacenamiento mediante un contrato. En la aplicación antigua existen contratos para clientes y pagos, usados con almacenamiento en archivos. Aunque hay una carpeta `repository`, aún no contiene repositorios MySQL.
+Un **repositorio** es una pieza que ofrece operaciones de almacenamiento mediante un contrato. En la aplicación antigua existen contratos para clientes y pagos, usados con almacenamiento en archivos. `ResumenTicketRepository` añade el contrato para consultar el resultado de HU-68; no se ha implementado el CRUD de las tablas MySQL.
 
 ## Cómo se relacionan las partes
 
@@ -32,7 +32,9 @@ En el flujo heredado, `Main` inicia la aplicación de consola. La consola coordi
 
 El modelo `gasolinera.domain` es una ampliación del dominio, no un reemplazo directo de los modelos de archivo. `DominioDemo` crea objetos y ejercita sus reglas en memoria. Por ejemplo, `Producto` se especializa en `ProductoEnvasado` y `ProductoGranel`, que admiten cantidades distintas; `Venta` agrupa líneas y pagos. Esto permite demostrar reglas del dominio sin abrir una conexión.
 
-La parte MySQL tiene dos piezas de distinto tipo. Los scripts de `sql/` describen la base y el trigger de historial de precios. `ConexionMySQL` obtiene la configuración desde variables de entorno y abre una conexión JDBC; `PruebaConexionMySQL` permite comprobarla manualmente. No hay código Java que lea o escriba las 21 tablas todavía.
+La parte MySQL tiene tres piezas de distinto tipo. Los scripts de `sql/` describen la base, sus triggers, los datos iniciales y el procedimiento. `UtilidadBaseDatos` carga en orden los scripts de esquema, triggers, datos y procedimiento en `gasolinera_verificacion`; valida URL y catálogo para no ejecutar DDL contra otra base. `LlamadaProcedimiento` ejecuta `{call sp_resumen_ticket(?)}` mediante `CallableStatement` y convierte su `ResultSet` en `ResumenTicket`. El menú llama a `ServicioVenta`, que valida la referencia y gestiona el caso de ticket inexistente. No hay CRUD general ni repositorios MySQL para las 21 tablas.
+
+Esta consulta usa la base de pruebas y no sustituye la persistencia CSV/JSON ni los pagos heredados. El menú existente conserva la elección de CSV o JSON; la consulta MySQL aparece como opción 6 y solo abre la conexión al seleccionarla.
 
 ## Áreas del nuevo dominio
 
@@ -82,7 +84,7 @@ En la conversación disponible aquí, el usuario pidió crear un Markdown vacío
 
 ## Estado y límites de esta revisión
 
-- La documentación y el código muestran una conexión JDBC preparada, pero no repositorios MySQL ni operaciones CRUD.
-- El README indica que las pruebas Maven se ejecutaron el 22/11/2026 con 9 pruebas correctas; esta revisión documental no vuelve a ejecutar pruebas.
-- El README deja pendiente comprobar los scripts SQL en un servidor MySQL y probar la conexión con variables de entorno configuradas. No se afirma aquí que esas comprobaciones se hayan realizado.
+- HU-67 prepara/restablece la base de pruebas y HU-68 consulta un ticket mediante procedimiento; el CRUD general y HU-69/HU-70 siguen pendientes.
+- La compilación de las clases y las 21 pruebas JUnit se ejecutaron para HU-68 con Java 21 y el launcher JUnit disponible localmente; Maven no está en `PATH`.
+- La utilidad y el procedimiento no se ejecutaron contra MySQL en esta intervención porque no estaban configuradas las variables JDBC. La prueba de integración y el resultado real desde el menú quedan pendientes.
 - Este documento describe el estado observado en el repositorio y su historial; no sustituye las instrucciones de `AGENTS.md` ni el detalle de las decisiones en la documentación especializada.
